@@ -16,7 +16,7 @@ permissions:
 
 env:
   UV_LOCKED: '1'
-  # `uv run` uses the environment from "Install Python dependencies" instead of syncing every default group.
+  # `uv run` uses the environment from "Install Python dependencies" instead of syncing again.
   UV_NO_SYNC: '1'
 
 jobs:
@@ -34,12 +34,12 @@ jobs:
           cache: npm
 
       - name: Set up uv
-        uses: astral-sh/setup-uv@v10.3.3
+        uses: astral-sh/setup-uv@v10.4.2
         with:
           enable-cache: true
 
       - name: Install Python dependencies
-        run: uv sync --no-default-groups --group dev --group test
+        run: uv sync
 
       - name: Install formatters
         run: npm ci --ignore-scripts
